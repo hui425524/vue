@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #myDiv {
+            width: 360px;
+            height: 300px;
+            background-color: #ccc;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- 渲染資料區 -->
+    <div id="app">
+        <div id="myDiv" v-on:mousemove="getMousePos" v-bind:style="{background:'hsl('+xPos+',50%,50%)'}">
+            <p>x座標:{{xPos}}</p>
+            <p>y座標:{{yPos}}</p>
+        </div>
+    </div>
+
+
+    <!-- VUE's CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    xPos: 0,
+                    yPos: 0
+                }
+            },
+            methods: {
+                getMousePos(e) {
+                    this.xPos = e.offsetX
+                    this.yPos = e.offsetY
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+
+
+
+
+</body>
+
+
+</html>
+

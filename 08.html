@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Document</title>
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- 使用v-show綁定布林值，可以顯示或隱藏 -->
+        <div v-show="showDiv">v-show顯示或隱藏</div>
+        <!-- 使用v-if綁定布林值 -->
+        <div v-if="showDiv">v-if顯示或隱藏</div>
+    </div>
+
+    <!-- VUE CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    showDiv:true
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+
+</body>
+
+</html>

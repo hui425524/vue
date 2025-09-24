@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+
+
+    <!-- 渲染資料區 -->
+    <div id="app">
+        <p>count值:{{count}}</p>
+        <!-- v-on縮寫為@ -->
+        <button @:click="addCount(1)">+1</button>
+        <button @:click="addCount(5)">+5</button>
+        <button v-on:click="addCount(-1)">-1</button>
+    </div>
+
+
+    <!-- VUE's CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    count: 0
+                }
+            },
+            methods: {
+                addCount(number) {
+                    this.count += number
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+
+
+
+
+</body>
+
+
+</html>

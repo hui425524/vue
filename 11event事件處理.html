@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Document</title>
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <p>點擊次數:{{count}}</p>
+        <button v-on:click="count++">Click</button>
+        <!-- <button onclick="fun1(count)">Click2</button> -->
+    </div>
+
+    <!-- VUE CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        // function fun1(n){
+        //     console.log(n)
+        // }
+
+        const app = Vue.createApp({
+            data() {
+                return {
+                    // 資料處理
+                    count:0
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+
+</body>
+
+</html>

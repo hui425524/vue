@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Document</title>
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+       <p v-if="{blood.toUpperCase()=='A'"}>A</p>
+       <p v-else-if="blood=='B' || blood=='b'">B</p>
+       <p v-else-if="blood=='AB' || blood=='ab'">AB</p>
+       <p v-else-if="{blood.toUpperCase()=='O'"}>O</p>
+       <p v-else>不存在，請重新輸入</p>
+    </div>
+
+    <!-- VUE CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                   blood:"b"
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+
+</body>
+
+</html>

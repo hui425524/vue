@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Document</title>
+    <style>
+        .yellowBG{
+            background-color: yellow;
+        }
+        .blueBG{
+            background-color: blue;
+        }
+        .myClass{
+            background-color: peru;
+        }
+    </style>
+</head>
+
+<body>
+   <!-- 渲染 -->
+
+   <div id="app">
+    <div class="yellowBG">CSS</div>
+    <div v-bind:class="vueClass">用vue做CSS類別綁定1：要建立變數名稱</div>
+    <div v-bind:class="{myClass:true}"></div>
+   </div>
+
+    <!-- VUE CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const app = Vue.createAPP({
+            data() {
+                return {
+                   vueClass:"blueBG"
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+
+</body>
+
+</html>

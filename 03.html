@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Document</title>
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <div id="app">
+        {{message}}
+    </div> -->
+
+    <!-- 炫染 -->
+    <div id="app">
+        <p>圖片綁定</p>
+        <!-- 一般圖片 -->
+        <img src="./images/banner2-peach.png" alt="">
+
+        <!-- Vue綁定 -->
+        <img  v-bind:src="url" alt="">
+    </div>
+
+    <!-- VUE CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const app = Vue.createAPP({
+            data() {
+                return {
+                    url: "./images/banner2-peach.png"
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Document</title>
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- 一般寫法 -->
+        <div style="font-size: 16px;">我是文字</div>
+
+        <!-- 可簡化 v-bind:style  = :style -->
+        <div v-bind:style="{fontSize:size}">c8 c8 c8挖哈 </div>
+        <div v-bind:style="
+        {color:color?'#fff':'red', 
+        backgroundColor:color?'green':'yellow',
+        fontSize:size
+    
+    }">背景綁布林值</div>
+    </div>
+
+    <!-- VUE CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    size:'50px',
+                    color:true
+
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+
+</body>
+
+</html>
